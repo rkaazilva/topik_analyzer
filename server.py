@@ -1,5 +1,6 @@
 import os
 import re
+import json
 import time
 import unicodedata
 import requests
@@ -68,6 +69,66 @@ def clean_data(text, brand=""):
     # len(w) > 1 agar singkatan/kata dialek pendek (ga, tp, wes, teu, dll) tetap aman
     return " ".join([w for w in text.split() if len(w) > 1 and w not in custom_stops])
 
+def _clean_ai_text(text):
+    """Bersihkan simbol markdown (*, **, _) dan awalan label berulang dari output Gemini."""
+    if not text:
+        return ""
+    cleaned = str(text).strip()
+    # Hapus markdown bold/italic/backtick/heading
+    cleaned = re.sub(r'[*_`#]+', '', cleaned)
+    # Hapus pembungkus kurung siku di awal/akhir jika ada
+    if cleaned.startswith('[') and cleaned.endswith(']'):
+        cleaned = cleaned[1:-1].strip()
+    # Hapus awalan label berulang dari prompt
+    cleaned = re.sub(
+        r'^(?:judul\s*topik|audit\s*sentimen\s*(?:&|dan)?\s*pov|ringkasan\s*konteks(?:\s*kalimat)?|action\s*plan\s*strategis|rekomendasi\s*aksi\s*strategis)\s*:\s*',
+        '',
+        cleaned,
+        flags=re.IGNORECASE
+    )
+    return re.sub(r'\s+', ' ', cleaned).strip()
+
+def _cap_words(text, max_words=12):
+    """Batasi panjang teks judul topik maksimal max_words kata agar tetap ringkas."""
+    words = str(text).split()
+    if len(words) <= max_words:
+        return " ".join(words)
+    return " ".join(words[:max_words]).rstrip(",;:-")
+
+def _parse_gemini_response(text_reply, keywords):
+    """Parse output Gemini secara aman dari JSON atau fallback delimiter teks."""
+    fallback_title = f"Topik Percakapan Seputar {keywords[0].title()}"
+    raw = str(text_reply or "").strip()
+
+    # 1. Bersihkan pagar kode markdown jika ada (```json ... ```)
+    json_candidate = re.sub(r'^```(?:json)?\s*|\s*```$', '', raw, flags=re.IGNORECASE | re.DOTALL).strip()
+    try:
+        parsed = json.loads(json_candidate)
+        if isinstance(parsed, dict):
+            judul = _cap_words(_clean_ai_text(parsed.get("judul") or fallback_title), 12)
+            audit_pov = _clean_ai_text(parsed.get("audit_pov")) or "Audit POV tidak tersedia."
+            konteks = _clean_ai_text(parsed.get("konteks")) or "Penjelasan konteks tidak tersedia."
+            action_plan = _clean_ai_text(parsed.get("action_plan")) or "Rekomendasi belum tersedia."
+            return judul, audit_pov, konteks, action_plan
+    except Exception:
+        pass
+
+    # 2. Fallback split dengan ### atau label bagian jika model mengembalikan teks biasa
+    if "###" in raw:
+        parts = [_clean_ai_text(p) for p in raw.split("###")]
+    else:
+        sections = re.split(
+            r'(?i)(?:^|\n)\s*(?:audit\s*sentimen\s*(?:&|dan)?\s*pov|ringkasan\s*konteks(?:\s*kalimat)?|action\s*plan\s*strategis|rekomendasi\s*aksi\s*strategis)\s*:\s*',
+            raw
+        )
+        parts = [_clean_ai_text(p) for p in sections if p and p.strip()]
+
+    judul = _cap_words(parts[0] if len(parts) > 0 and parts[0] else fallback_title, 12)
+    audit_pov = parts[1] if len(parts) > 1 and parts[1] else "Audit POV tidak tersedia."
+    konteks = parts[2] if len(parts) > 2 and parts[2] else "Penjelasan konteks tidak tersedia."
+    action_plan = parts[3] if len(parts) > 3 and parts[3] else "Rekomendasi belum tersedia."
+    return judul, audit_pov, konteks, action_plan
+
 def call_gemini_api(keywords, samples, sentiment_summary, brand, api_key=None):
     """Memanggil Google Gemini API untuk melakukan audit POV bisnis dan ekstraksi konteks"""
     key_to_use = api_key.strip() if api_key and api_key.strip() else DEFAULT_API_KEY
@@ -90,25 +151,31 @@ Data yang Diberikan dari Algoritma:
 {samples}
 
 Fokus & Instruksi Kerja:
-1. PEMAHAMAN LEVEL KALIMAT (Wordtune Read Style):
-   - Pahami keutuhan konteks dari setiap kalimat opini warganet.
-2. PENGENALAN MULTI-BAHASA & SLANG:
-   - Kenali bahasa gaul, singkatan warganet, dan dialek daerah (Sunda/Jawa).
-3. AUDIT SUDUT PANDANG BISNIS (Business POV):
-   - Evaluasi label sentimen bot bawaan. Bedakan antara keluhan riil vs antusiasme warganet.
+1. PEMAHAMAN LEVEL KALIMAT: Pahami keutuhan konteks opini warganet, termasuk bahasa gaul, singkatan, dan dialek daerah (Sunda/Jawa).
+2. AUDIT SUDUT PANDANG BISNIS (POV): Evaluasi apakah label sentimen bot bawaan sudah akurat atau bias (misalnya antusiasme promo dianggap negatif).
 
-Format Output (Wajib dipisahkan oleh '###'):
-[Judul Topik] ### [Audit Sentimen & POV] ### [Ringkasan Konteks Kalimat] ### [Action Plan Strategis]
+Balas HANYA dalam format JSON valid dengan tepat 4 key berikut:
+{{
+  "judul": "...",
+  "audit_pov": "...",
+  "konteks": "...",
+  "action_plan": "..."
+}}
 
-Ketentuan:
-- Bagian 1 (Judul Topik): Maksimal 5 kata, representatif dan ringkas.
-- Bagian 2 (Audit Sentimen & POV): 1-2 kalimat evaluasi sudut pandang bisnis.
-- Bagian 3 (Ringkasan Konteks Kalimat): 2-3 kalimat menyarikan apa yang dibicarakan warganet.
-- Bagian 4 (Action Plan Strategis): 1-2 rekomendasi aksi bisnis konkret.
+Ketentuan Wajib untuk Setiap Key:
+- "judul": Ringkasan singkat inti topik tepat sekitar 8 sampai 12 kata (JANGAN lebih dari 12 kata). Contoh: "Antusiasme Warganet Berburu Promo JSM dan Tebus Murah Minyak Goreng".
+- "audit_pov": 1 kalimat singkat dan padat (maksimal 25 kata) mengenai evaluasi sentimen bisnis.
+- "konteks": 1-2 kalimat singkat menyarikan apa yang dibicarakan warganet secara jelas.
+- "action_plan": 1 kalimat rekomendasi aksi strategis konkret dan langsung bisa dieksekusi.
+- DILARANG menggunakan simbol markdown (*, **, _, #, -) di dalam nilai JSON dan DILARANG mengulang nama label di awal kalimat.
 """
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 600}
+        "generationConfig": {
+            "temperature": 0.2,
+            "maxOutputTokens": 800,
+            "responseMimeType": "application/json"
+        }
     }
     
     last_error = ""
@@ -123,12 +190,7 @@ Ketentuan:
             
             if resp.status_code == 200 and 'candidates' in res_json:
                 text_reply = res_json['candidates'][0]['content']['parts'][0]['text'].strip()
-                parts = [p.strip().replace('**', '') for p in text_reply.split("###")]
-                judul = parts[0] if len(parts) > 0 else f"Topik: {keywords[0].title()}"
-                audit_pov = parts[1] if len(parts) > 1 else "Audit POV tidak tersedia."
-                konteks = parts[2] if len(parts) > 2 else "Penjelasan konteks tidak tersedia."
-                action_plan = parts[3] if len(parts) > 3 else "Rekomendasi belum tersedia."
-                return judul, audit_pov, konteks, action_plan
+                return _parse_gemini_response(text_reply, keywords)
             else:
                 err_msg = res_json.get('error', {}).get('message', f"Status {resp.status_code}")
                 last_error = f"{model_name}: {err_msg}"

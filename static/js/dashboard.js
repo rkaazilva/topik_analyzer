@@ -412,6 +412,104 @@ function renderKPICards(sum) {
   document.getElementById("statCoherenceVal").textContent = `${conf}%`;
 }
 
+// --- HELPER: SENTIMENT BREAKDOWN & FLOATING HOVER POPOVER ---
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function getSentimentBreakdown(topic) {
+  const b = (topic && topic.sent_breakdown) || {};
+  let pos = 0, neu = 0, neg = 0;
+  for (const [k, v] of Object.entries(b)) {
+    const kl = k.toLowerCase();
+    const val = Number(v) || 0;
+    if (kl.startsWith("pos")) pos += val;
+    else if (kl.startsWith("neg")) neg += val;
+    else neu += val;
+  }
+  return { pos, neu, neg };
+}
+
+function getOrCreateTopicPopover() {
+  let pop = document.getElementById("topicHoverPopover");
+  if (!pop) {
+    pop = document.createElement("div");
+    pop.id = "topicHoverPopover";
+    pop.className = "topic-popover";
+    document.body.appendChild(pop);
+  }
+  return pop;
+}
+
+function showTopicPopover(anchorEl, topic, accentColor = "#3B82F6") {
+  if (!anchorEl || !topic) return;
+  const pop = getOrCreateTopicPopover();
+  const { pos, neu, neg } = getSentimentBreakdown(topic);
+  const fullTitle = escapeHtml(cleanDisplayText(topic.judul) || `Topik #${topic.rank}`);
+  const snippet = escapeHtml(cleanDisplayText(topic.konteks || topic.ringkasan_konteks || topic.audit_pov) || "");
+  const rawKws = (topic.keywords || topic.top_words || []).slice(0, 5);
+  const kwChips = rawKws.map(w => `<span class="pop-kw-chip">${escapeHtml(w.term || w.word || w)}</span>`).join("");
+
+  pop.innerHTML = `
+    <div class="pop-header">
+      <span class="pop-rank-badge" style="color:${accentColor}; background:${accentColor}15;">
+        <span style="width:7px;height:7px;border-radius:50%;background:${accentColor};display:inline-block;"></span>
+        Topik #${topic.rank}
+      </span>
+      <span class="pop-count-badge">${topic.count} Percakapan (${topic.percentage}%)</span>
+    </div>
+    <div class="pop-title">${fullTitle}</div>
+    <div class="pop-sent-row">
+      <span class="pop-sent-chip"><span style="width:7px;height:7px;border-radius:50%;background:#3B82F6;"></span> Positif: ${pos}</span>
+      <span class="pop-sent-chip"><span style="width:7px;height:7px;border-radius:50%;background:#94A3B8;"></span> Netral: ${neu}</span>
+      <span class="pop-sent-chip"><span style="width:7px;height:7px;border-radius:50%;background:#F59E0B;"></span> Negatif: ${neg}</span>
+    </div>
+    ${kwChips ? `<div class="pop-kw-row">${kwChips}</div>` : ""}
+    ${snippet ? `<div class="pop-snippet">${snippet}</div>` : ""}
+    <div class="pop-footer-hint">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      Klik untuk menuju detail topik &amp; rekomendasi aksi
+    </div>
+  `;
+
+  pop.style.display = "block";
+  const rect = anchorEl.getBoundingClientRect();
+  const popRect = pop.getBoundingClientRect();
+
+  let top = rect.bottom + 10;
+  if (top + popRect.height > window.innerHeight - 12) {
+    top = Math.max(12, rect.top - popRect.height - 10);
+  }
+  let left = rect.left;
+  if (left + popRect.width > window.innerWidth - 12) {
+    left = Math.max(12, window.innerWidth - popRect.width - 12);
+  }
+
+  pop.style.top = `${top}px`;
+  pop.style.left = `${left}px`;
+  requestAnimationFrame(() => pop.classList.add("visible"));
+}
+
+function hideTopicPopover() {
+  const pop = document.getElementById("topicHoverPopover");
+  if (!pop) return;
+  pop.classList.remove("visible");
+  pop.style.display = "none";
+}
+
+function scrollToTopicCard(rank) {
+  hideTopicPopover();
+  const target = document.getElementById(`overview-topic-card-${rank}`);
+  if (!target) return;
+  target.scrollIntoView({ behavior: "smooth", block: "center" });
+  target.classList.add("topic-card-highlight");
+  setTimeout(() => target.classList.remove("topic-card-highlight"), 1600);
+}
+
 // 2. MAIN STACKED BAR CHART (REFERENCE STYLE)
 function renderMainStackedChart(data) {
   const chartEl = document.querySelector("#chartMainStacked");
@@ -432,16 +530,7 @@ function renderMainStackedChart(data) {
   const negCounts = [];
 
   data.topics.forEach(t => {
-    // Case-insensitive breakdown extraction
-    const b = t.sent_breakdown || {};
-    let pos = 0, neu = 0, neg = 0;
-    for (const [k, v] of Object.entries(b)) {
-      const kl = k.toLowerCase();
-      const val = Number(v) || 0;
-      if (kl.startsWith("pos")) pos += val;
-      else if (kl.startsWith("neg")) neg += val;
-      else neu += val;
-    }
+    const { pos, neu, neg } = getSentimentBreakdown(t);
     posCounts.push(pos);
     neuCounts.push(neu);
     negCounts.push(neg);
@@ -458,7 +547,13 @@ function renderMainStackedChart(data) {
       height: 330,
       stacked: true,
       fontFamily: 'Plus Jakarta Sans, sans-serif',
-      toolbar: { show: false }
+      toolbar: { show: false },
+      events: {
+        dataPointSelection: function(event, chartContext, config) {
+          const t = data.topics[config.dataPointIndex];
+          if (t) scrollToTopicCard(t.rank);
+        }
+      }
     },
     colors: ['#3B82F6', '#94A3B8', '#F59E0B'],
     plotOptions: {
@@ -471,13 +566,39 @@ function renderMainStackedChart(data) {
     dataLabels: { enabled: false },
     xaxis: {
       categories: data.topics.map(t => {
-        const j = t.judul || `Topik ${t.rank}`;
+        const j = cleanDisplayText(t.judul) || `Topik ${t.rank}`;
         return `Topik #${t.rank}: ${j.length > 25 ? j.slice(0, 25) + '...' : j}`;
       }),
       labels: { style: { fontSize: '11px', fontWeight: 600 } }
     },
     yaxis: {
       title: { text: 'Volume Komentar', style: { fontSize: '11px', color: '#64748B' } }
+    },
+    tooltip: {
+      shared: true,
+      intersect: false,
+      custom: function({ dataPointIndex }) {
+        const t = data.topics[dataPointIndex];
+        if (!t) return "";
+        const { pos, neu, neg } = getSentimentBreakdown(t);
+        const fullTitle = escapeHtml(cleanDisplayText(t.judul) || `Topik #${t.rank}`);
+        const snippet = escapeHtml(cleanDisplayText(t.konteks || t.ringkasan_konteks || t.audit_pov) || "");
+        return `
+          <div class="custom-apex-tooltip">
+            <div class="pop-header" style="margin-bottom:6px;">
+              <span class="pop-rank-badge">Topik #${t.rank}</span>
+              <span class="pop-count-badge">${t.count} Percakapan (${t.percentage}%)</span>
+            </div>
+            <div class="pop-title" style="font-size:0.88rem; margin-bottom:8px;">${fullTitle}</div>
+            <div class="pop-sent-row" style="margin-bottom:${snippet ? '8px' : '0'};">
+              <span class="pop-sent-chip"><span style="width:7px;height:7px;border-radius:50%;background:#3B82F6;"></span> Positif: ${pos}</span>
+              <span class="pop-sent-chip"><span style="width:7px;height:7px;border-radius:50%;background:#94A3B8;"></span> Netral: ${neu}</span>
+              <span class="pop-sent-chip"><span style="width:7px;height:7px;border-radius:50%;background:#F59E0B;"></span> Negatif: ${neg}</span>
+            </div>
+            ${snippet ? `<div class="pop-snippet" style="margin-bottom:0; font-size:0.74rem;">${snippet}</div>` : ""}
+          </div>
+        `;
+      }
     },
     legend: { position: 'top', horizontalAlign: 'left', fontSize: '12px' },
     fill: { opacity: 1 }
@@ -487,7 +608,7 @@ function renderMainStackedChart(data) {
   charts.mainStacked = new ApexCharts(chartEl, options);
   charts.mainStacked.render();
 
-  // Render Legend Row with Counts (Reference UI Style)
+  // Render Legend Row with Hover Popover & Click-to-Scroll
   const legendRow = document.getElementById("chartLegendRow");
   if (legendRow) {
     legendRow.innerHTML = "";
@@ -499,9 +620,12 @@ function renderMainStackedChart(data) {
       div.className = "legend-item";
       div.innerHTML = `
         <span class="legend-dot" style="background:${col};"></span>
-        <span>${t.judul}:</span>
-        <span class="legend-val">${t.count}</span>
+        <span>Topik #${t.rank}:</span>
+        <span class="legend-val">${t.count} (${t.percentage}%)</span>
       `;
+      div.addEventListener("mouseenter", () => showTopicPopover(div, t, col));
+      div.addEventListener("mouseleave", hideTopicPopover);
+      div.addEventListener("click", () => scrollToTopicCard(t.rank));
       legendRow.appendChild(div);
     });
   }
@@ -528,6 +652,15 @@ function renderTopicSummaryTiles(topics) {
   });
 }
 
+function cleanDisplayText(str) {
+  if (!str) return "";
+  return String(str)
+    .replace(/[*_`#]+/g, "")
+    .replace(/^(?:judul\s*topik|audit\s*sentimen\s*(?:&|dan)?\s*pov|ringkasan\s*konteks(?:\s*kalimat)?|action\s*plan\s*strategis|rekomendasi\s*aksi\s*strategis)\s*:\s*/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 // 4. TAB 2: TOPICS POV CARDS STACK (WORDTUNE READ STYLE)
 function renderTopicsPOVStack(topics, containerId = "topicsListContainer") {
   const container = document.getElementById(containerId);
@@ -537,6 +670,9 @@ function renderTopicsPOVStack(topics, containerId = "topicsListContainer") {
   topics.forEach(t => {
     const card = document.createElement("div");
     card.className = "topic-card";
+    if (containerId === "overviewTopicsContainer") {
+      card.id = `overview-topic-card-${t.rank}`;
+    }
 
     // Safe keywords extraction
     const rawKws = t.keywords || t.top_words || [];
@@ -559,15 +695,16 @@ function renderTopicsPOVStack(topics, containerId = "topicsListContainer") {
       `;
     }).join("");
 
-    const auditPov = t.audit_pov || "Audit POV tidak tersedia.";
-    const ringkasanKonteks = t.konteks || t.ringkasan_konteks || "Konteks tidak tersedia.";
-    const actionPlan = t.action_plan || "Rekomendasi aksi belum tersedia.";
+    const judulClean = cleanDisplayText(t.judul) || `Topik #${t.rank}`;
+    const auditPov = cleanDisplayText(t.audit_pov) || "Audit POV tidak tersedia.";
+    const ringkasanKonteks = cleanDisplayText(t.konteks || t.ringkasan_konteks) || "Konteks tidak tersedia.";
+    const actionPlan = cleanDisplayText(t.action_plan) || "Rekomendasi aksi belum tersedia.";
 
     card.innerHTML = `
       <div class="topic-card-header">
         <div>
           <span class="tile-rank">Topik #${t.rank} &bull; NMF Topic ${t.cluster_id !== undefined ? t.cluster_id : t.rank}</span>
-          <h3 class="topic-h-title">${t.judul}</h3>
+          <h3 class="topic-h-title">${judulClean}</h3>
         </div>
         <span class="topic-pill">${t.count} Percakapan (${t.percentage}%)</span>
       </div>
@@ -579,18 +716,27 @@ function renderTopicsPOVStack(topics, containerId = "topicsListContainer") {
 
       <div class="pov-grid">
         <div class="pov-box business">
-          <div class="pov-lbl">$ AUDIT SUDUT PANDANG BISNIS (POV)</div>
+          <div class="pov-lbl">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            AUDIT SUDUT PANDANG BISNIS (POV)
+          </div>
           <div class="pov-content">${auditPov}</div>
         </div>
 
         <div class="pov-box context">
-          <div class="pov-lbl">&bull; RINGKASAN KONTEKS & AKAR MASALAH</div>
+          <div class="pov-lbl">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            RINGKASAN KONTEKS &amp; AKAR MASALAH
+          </div>
           <div class="pov-content">${ringkasanKonteks}</div>
         </div>
 
         <div class="pov-box action">
-          <div class="pov-lbl">&curren; REKOMENDASI AKSI STRATEGIS</div>
-          <div class="pov-content"><strong>${actionPlan}</strong></div>
+          <div class="pov-lbl">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1.2 2h5.6c.2-.8.6-1.5 1.2-2A7 7 0 0 0 12 2z"/></svg>
+            REKOMENDASI AKSI STRATEGIS
+          </div>
+          <div class="pov-content">${actionPlan}</div>
         </div>
       </div>
 
@@ -685,12 +831,24 @@ function renderTable(posts) {
     if (sent.toLowerCase().includes("pos")) badgeClass = "positive";
     if (sent.toLowerCase().includes("neg")) badgeClass = "negative";
 
+    const topicName = p.Topik_AI || '-';
+    const matchedTopic = currentData && Array.isArray(currentData.topics)
+      ? currentData.topics.find(t => t.judul === topicName)
+      : null;
+
     tr.innerHTML = `
-      <td style="max-width:380px; line-height:1.45;">${p['Full Text'] || p.content || p.text || '-'}</td>
-      <td><span class="sent-tag ${badgeClass}">${sent}</span></td>
-      <td style="font-weight:700; color:#1F2937;">${p.Topik_AI || '-'}</td>
-      <td style="font-size:0.78rem; color:#475569; max-width:300px;">${p.Audit_POV_AI || '-'}</td>
+      <td style="max-width:380px; line-height:1.45;">${escapeHtml(p['Full Text'] || p.content || p.text || '-')}</td>
+      <td><span class="sent-tag ${badgeClass}">${escapeHtml(sent)}</span></td>
+      <td><span class="topic-table-badge">${escapeHtml(topicName)}</span></td>
+      <td style="font-size:0.78rem; color:#475569; max-width:300px;">${escapeHtml(cleanDisplayText(p.Audit_POV_AI) || '-')}</td>
     `;
+
+    const topicBadge = tr.querySelector(".topic-table-badge");
+    if (topicBadge && matchedTopic) {
+      topicBadge.addEventListener("mouseenter", () => showTopicPopover(topicBadge, matchedTopic));
+      topicBadge.addEventListener("mouseleave", hideTopicPopover);
+    }
+
     tbody.appendChild(tr);
   });
 }
