@@ -1,0 +1,62 @@
+sequenceDiagram
+    autonumber
+    actor User as user : User
+    participant UI as ui : TopicAnalyzerUI
+    participant Ctrl as ctrl : TopicAnalysisController
+    participant DM as dm : DatasetManager
+    participant NLP as nlp : NLPEngine
+    participant Eval as eval : QualityEvaluator
+    participant Auditor as auditor : GeminiAuditor
+    participant API as api : GoogleGeminiAPI
+
+    %% 1. Inisiasi & Validasi Data
+    User ->> UI: 1. uploadDataset(file, numTopics, apiKey)
+    activate UI
+    UI ->> Ctrl: 2. initiateAnalysis(file, numTopics, apiKey)
+    activate Ctrl
+
+    Ctrl ->> DM: 3. loadAndValidateCSV(file)
+    activate DM
+    DM -->> Ctrl: 4. rawDataFrame
+    deactivate DM
+
+    %% 2. Text Preprocessing & Topic Modeling
+    Ctrl ->> NLP: 5. processTopicModeling(rawDataFrame, k)
+    activate NLP
+    NLP ->> NLP: cleanText(preserveSlang=True)
+    NLP ->> NLP: fitTransformTFIDF(ngram_range=(1,2))
+    NLP ->> NLP: decomposeNMF(V ≈ W × H)
+    NLP -->> Ctrl: 6. topicData, tfidfMatrix, dominantTopics
+    deactivate NLP
+
+    %% 3. Konkurensi Paralel (Combined Fragment: par)
+    par Thread 1: Evaluasi Kinerja Matematis (Dapur Ilmiah)
+        Ctrl ->> Eval: 7a. computeSilhouetteAndInertia(X, labels)
+        activate Eval
+        Eval -->> Ctrl: 8a. qualityMetrics (Silhouette, Frobenius Loss)
+        deactivate Eval
+    and Thread 2: Audit POV Bisnis via Google Gemini Multi-Threading
+        Ctrl ->> Auditor: 7b. auditTopicPOV(topicData)
+        activate Auditor
+        alt Status 200 OK (Inferensi Normal)
+            Auditor ->> API: 8b. POST generateContent (Payload Prompt)
+            activate API
+            API -->> Auditor: 9b. structuredResponse (### Judul ### POV ###)
+            deactivate API
+        else Status 429 Rate Limit (Fallback Model)
+            Auditor ->> Auditor: activateFallbackModel(gemini-3.5-flash)
+            Auditor ->> API: 8c. POST generateContent (Fallback Payload)
+            activate API
+            API -->> Auditor: 9c. structuredResponse
+            deactivate API
+        end
+        Auditor -->> Ctrl: 10b. topicInsights (Title, POV, Action)
+        deactivate Auditor
+    end
+
+    %% 4. Kompilasi & Render Output
+    Ctrl ->> Ctrl: compileAnalysisReport() & exportToCSV('hasil_analisis/')
+    Ctrl -->> UI: 11. renderDashboard(report)
+    deactivate Ctrl
+    UI -->> User: 12. displayDashboardAndTopics()
+    deactivate UI

@@ -1,0 +1,146 @@
+classDiagram
+    direction TB
+
+    class TopicAnalyzerUI {
+        <<boundary>>
+        +UploadedFile uploadedFile
+        +String apiKeyInput
+        +int selectedNumTopics
+        +String activeTab
+        +renderSidebar() void
+        +renderUploadSection() UploadedFile
+        +renderTabOverview(summary, topics) void
+        +renderTabTopics(topics) void
+        +renderTabDapur(metrics) void
+        +downloadCSV(df) void
+    }
+
+    class TopicAnalysisController {
+        <<controller>>
+        -String apiKey
+        -int numTopics
+        -boolean isProcessing
+        -AnalysisReport currentReport
+        +initiateAnalysis(rawDf) AnalysisReport
+        +runPipeline(rawDf) void
+        +executeParallelGeminiAudit(clusters) void
+        +exportFinalCSV(outputPath) String
+    }
+
+    class AnalysisReport {
+        <<entity>>
+        +String reportId
+        +DateTime timestamp
+        +int totalDocuments
+        +int numTopics
+        +List~TopicResult~ topics
+        +QualityMetrics metrics
+        +addTopicResult(topic) void
+        +toDataFrame() DataFrame
+        +exportToCSV(filePath) boolean
+    }
+
+    class TopicResult {
+        <<entity>>
+        +int topicId
+        +String topicTitle
+        +String businessPOV
+        +String contextSummary
+        +String actionableRecommendation
+        +List~String~ topKeywords
+        +List~String~ sampleComments
+        +parseFromRawGemini(text) void
+        +getSentimentDistribution() Map
+        +toFormattedCard() String
+    }
+
+    class DatasetManager {
+        <<entity>>
+        -DataFrame rawDataFrame
+        -DataFrame processedDataFrame
+        +String fileName
+        +int totalRows
+        +loadCSV(file) DataFrame
+        +validateColumns(reqCols) boolean
+        +cleanData() DataFrame
+        +getCleanCorpus() List~String~
+    }
+
+    class TextPreprocessor {
+        <<service>>
+        -Map slangDictionary
+        -Set customStopwords
+        +boolean preserve3LetterWords
+        +cleanText(rawText) String
+        +removeNoise(text) String
+        +filterCustomStopwords(text) String
+    }
+
+    class FeatureExtractor {
+        <<service>>
+        -Tuple ngramRange
+        -int minDf
+        -float maxDf
+        -boolean sublinearTf
+        -csr_matrix tfidfMatrix
+        +fitTransform(corpus) csr_matrix
+        +getFeatureNames() List~String~
+        +getTopPhrases(weights, n) List
+    }
+
+    class NMFTopicModeler {
+        <<service>>
+        -int numTopics
+        -int randomState
+        -ndarray wMatrix
+        -ndarray hMatrix
+        -float reconstructionError
+        +fit(tfidfMatrix) void
+        +getDominantTopicIndices() List~int~
+        +extractClusterKeywords(topN) Map
+    }
+
+    class QualityEvaluator {
+        <<evaluator>>
+        +float silhouetteScore
+        +float inertiaScore
+        +float reconstructionError
+        +float clusterSeparationRatio
+        +computeSilhouette(X, y) float
+        +computeInertia(X, y) float
+        +generateQualitySummary() QualityMetrics
+    }
+
+    class GeminiAuditor {
+        <<connector>>
+        -String primaryModel
+        -String fallbackModel
+        -int maxWorkers
+        -String systemPrompt
+        +constructPromptPayload(cluster) String
+        +requestTopicInsight(prompt) TopicInsight
+        +handleRateLimitFallback(err) TopicInsight
+    }
+
+    class GoogleGeminiAPI {
+        <<external>>
+        +String endpoint
+        +String authHeader
+        +generateContent(payload) HttpResponse
+    }
+
+    TopicAnalyzerUI "1" -- "1" TopicAnalysisController : interacts / triggers
+    TopicAnalysisController "1" -- "1" AnalysisReport : manages
+    AnalysisReport "1" *-- "1..*" TopicResult : consists of
+
+    TopicAnalysisController "1" o-- "1" DatasetManager : aggregates
+    TopicAnalysisController "1" o-- "1" TextPreprocessor : aggregates
+    TopicAnalysisController "1" o-- "1" FeatureExtractor : aggregates
+    TopicAnalysisController "1" o-- "1" NMFTopicModeler : aggregates
+    TopicAnalysisController "1" o-- "1" QualityEvaluator : aggregates
+    TopicAnalysisController "1" o-- "1" GeminiAuditor : aggregates
+
+    FeatureExtractor ..> TextPreprocessor : uses corpus
+    NMFTopicModeler ..> FeatureExtractor : uses tfidf
+    QualityEvaluator ..> NMFTopicModeler : evaluates
+    GeminiAuditor ..> GoogleGeminiAPI : call / HTTPS API

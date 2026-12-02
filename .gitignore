@@ -1,0 +1,28 @@
+# Virtual Environments & Python Cache
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Environment Variables & Secrets (JANGAN PERNAH DI-PUSH)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Generated Outputs & Local Data Uji
+hasil_analisis/
+*.xlsx
+text
+*.log
+docs/temp_*.docx
+
+# OS & IDE Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

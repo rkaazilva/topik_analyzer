@@ -1,0 +1,116 @@
+<mxfile host="app.diagrams.net" modified="2026-11-06T11:30:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+  <diagram id="usecase-topic-analyzer" name="Use Case Diagram APPL 2">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- BATASAN SISTEM (SYSTEM BOUNDARY) -->
+        <mxCell id="system_box" value="Sistem Dashboard Analisis Topik Cerdas (NoLimit Topic Analyzer)" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#fafafa;strokeColor=#333333;strokeWidth=2;verticalAlign=top;align=center;fontStyle=1;fontSize=14;fontColor=#111111;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="220" y="50" width="580" height="660" as="geometry" />
+        </mxCell>
+
+        <!-- AKTOR 1: DATA ANALYST (KIRI) -->
+        <mxCell id="actor_user" value="Data Analyst / User&#xa;(Aktor Sistem Primer)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="60" y="320" width="50" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- AKTOR 2: GOOGLE GEMINI API (KANAN) -->
+        <mxCell id="actor_gemini" value="Google Gemini API&#xa;(Aktor Server Eksternal)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="870" y="380" width="50" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- USE CASES KOLOM UTAMA (KIRI SISTEM) -->
+        <mxCell id="uc1" value="Mengunggah Dataset Percakapan&#xa;Media Sosial" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#222222;strokeWidth=1.5;fontSize=11;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="260" y="100" width="190" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc2" value="Melakukan Pemodelan Topik&#xa;&amp; Sentimen" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#222222;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="260" y="240" width="190" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc3" value="Melihat Tab 1: Dashboard Bisnis&#xa;&amp; Rekomendasi Aksi" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#222222;strokeWidth=1.5;fontSize=11;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="260" y="380" width="190" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc4" value="Melihat Tab 2: Dapur Algoritma&#xa;&amp; Evaluasi Ilmiah NLP" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#222222;strokeWidth=1.5;fontSize=11;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="260" y="490" width="190" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc5" value="Mengunduh Laporan Hasil&#xa;Analisis Lengkap (CSV)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#222222;strokeWidth=1.5;fontSize=11;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="260" y="600" width="190" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- SUB-USE CASES KOLOM KANAN (INCLUDED & EXTENDED) -->
+        <mxCell id="uc2_1" value="Preprocessing Teks&#xa;(Slang &amp; Dialect Safe)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#444444;strokeWidth=1.2;fontSize=10.5;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="560" y="150" width="180" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc2_2" value="Ekstraksi Fitur Teks&#xa;&amp; Matriks TF-IDF (N-Gram)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#444444;strokeWidth=1.2;fontSize=10.5;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="560" y="235" width="180" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc2_3" value="Klasterisasi Topik Laten&#xa;(Algoritma NMF)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#444444;strokeWidth=1.2;fontSize=10.5;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="560" y="320" width="180" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc2_4" value="Audit POV Bisnis &amp;&#xa;Perumusan Insight AI" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#444444;strokeWidth=1.2;fontSize=10.5;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="560" y="410" width="180" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_error" value="Penanganan Limit API&#xa;&amp; Model Fallback" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#777777;strokeWidth=1.2;fontSize=10;fontStyle=2;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="560" y="520" width="180" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ASOSIASI AKTOR USER KE USE CASE UTAMA -->
+        <mxCell id="link_u_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#222222;strokeWidth=1.5;endArrow=none;endFill=0;" edge="1" parent="1" source="actor_user" target="uc1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="link_u_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#222222;strokeWidth=1.5;endArrow=none;endFill=0;" edge="1" parent="1" source="actor_user" target="uc2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="link_u_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#222222;strokeWidth=1.5;endArrow=none;endFill=0;" edge="1" parent="1" source="actor_user" target="uc3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="link_u_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#222222;strokeWidth=1.5;endArrow=none;endFill=0;" edge="1" parent="1" source="actor_user" target="uc4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="link_u_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#222222;strokeWidth=1.5;endArrow=none;endFill=0;" edge="1" parent="1" source="actor_user" target="uc5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ASOSIASI USE CASE AI KE AKTOR GEMINI -->
+        <mxCell id="link_gemini" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#222222;strokeWidth=1.5;endArrow=none;endFill=0;" edge="1" parent="1" source="uc2_4" target="actor_gemini">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- RELASI <<include>> DARI UC2 MENUJU SUB-USE CASE (PANAH MENUJU KE SUB) -->
+        <mxCell id="inc_1" value="&amp;laquo;include&amp;raquo;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#444444;strokeWidth=1.2;endArrow=open;endFill=0;fontSize=10;fontColor=#333333;" edge="1" parent="1" source="uc2" target="uc2_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="inc_2" value="&amp;laquo;include&amp;raquo;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#444444;strokeWidth=1.2;endArrow=open;endFill=0;fontSize=10;fontColor=#333333;" edge="1" parent="1" source="uc2" target="uc2_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="inc_3" value="&amp;laquo;include&amp;raquo;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#444444;strokeWidth=1.2;endArrow=open;endFill=0;fontSize=10;fontColor=#333333;" edge="1" parent="1" source="uc2" target="uc2_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="inc_4" value="&amp;laquo;include&amp;raquo;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#444444;strokeWidth=1.2;endArrow=open;endFill=0;fontSize=10;fontColor=#333333;" edge="1" parent="1" source="uc2" target="uc2_4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- RELASI <<extend>> DARI UC_ERROR MENUJU UC2_4 (PANAH MENUNJUK KE BASE UC - SESUAI SLIDE 23 & 27) -->
+        <mxCell id="ext_1" value="&amp;laquo;extend&amp;raquo;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#666666;strokeWidth=1.2;endArrow=open;endFill=0;fontSize=10;fontColor=#444444;" edge="1" parent="1" source="uc_error" target="uc2_4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

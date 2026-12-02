@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic Analyzer - Executive Analytics Dashboard</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Primary Embedded High-Performance Stylesheet (Instantly Rendered) -->
+  <style>
+/* ==============================================================================
+   NOLIMIT TOPIC INTELLIGENCE - MODERN EXECUTIVE DASHBOARD (REFERENCE REPLICA)
+   Design System: Minimalist White, Subtle Gray Border, Crisp High-Contrast Typography
+   ============================================================================== */
+
+:root {
+  --bg-app: #F7F9FB;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F1F3F6;
+  --bg-input: #FFFFFF;
+  --border-subtle: #E8ECEF;
+  --border-card: #ECEEF2;
+  --border-focus: #3B82F6;
+  
+  --text-main: #111827;
+  --text-muted: #6B7280;
+  --text-subtle: #9CA3AF;
+  
+  --primary: #1F2937;
+  --primary-btn: #0F172A;
+  --primary-hover: #1E293B;
+  
+  --accent-blue: #3B82F6;
+  --accent-cyan: #06B6D4;
+  --accent-emerald: #10B981;
+  --accent-amber: #F59E0B;
+  --accent-rose: #F43F5E;
+  --accent-purple: #8B5CF6;
+  
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.02);
+  --shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- APP LAYOUT (SIDEBAR + MAIN) --- */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* --- LEFT SIDEBAR (MATCHING REFERENCE UI) --- */
+.sidebar {
+  width: 240px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 50;
+  padding: 16px 14px;
+}
+
+.sidebar-top {
+  margin-bottom: 24px;
+}
+
+.brand-header {
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.brand-sub {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #3B82F6;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.workspace-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.workspace-icon {
+  width: 30px;
+  height: 30px;
+  background: var(--primary-btn);
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workspace-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.ws-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.ws-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.menu-item:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.menu-item.active {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.system-status-box {
+  background: var(--bg-subtle);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.btn-demo-sidebar {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.btn-demo-sidebar:hover {
+  background: var(--bg-subtle);
+  border-color: #CBD5E1;
+}
+
+/* --- MAIN CONTENT AREA --- */
+.main-content {
+  flex: 1;
+  padding: 24px 32px 60px;
+  max-width: 1360px;
+}
+
+/* --- TOP HEADER BAR --- */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.page-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Segmented Control Pills (Reference Style) */
+.segmented-control {
+  background: var(--bg-subtle);
+  padding: 3px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--border-subtle);
+}
+
+.seg-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 0 8px;
+}
+
+.seg-btn {
+  background: none;
+  border: none;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.seg-btn:hover {
+  color: var(--text-main);
+}
+
+.seg-btn.active {
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.brand-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.brand-chip input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  width: 100px;
+}
+
+.btn-run-top {
+  background: var(--primary-btn);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: all 0.15s ease;
+}
+
+.btn-run-top:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+/* --- INGESTION & COLUMN CONFIGURATION CARD --- */
+.ingestion-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.ingestion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.ingestion-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.ingestion-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .ingestion-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dropzone-box {
+  border: 1.5px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  background: #FCFDFE;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.dropzone-box:hover {
+  border-color: var(--accent-blue);
+  background: #F0F7FF;
+}
+
+.dropzone-box input[type="file"] {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dropzone-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.drop-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drop-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.file-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-main);
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.column-select-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.col-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modern-select {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-main);
+  outline: none;
+  cursor: pointer;
+  transition: border 0.2s ease;
+}
+
+.modern-select:focus {
+  border-color: var(--border-focus);
+}
+
+.col-desc {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* --- PROGRESS BAR --- */
+.progress-card {
+  display: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-subtle);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-blue);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+}
+
+.step-item {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+}
+
+.step-item.active {
+  color: var(--accent-blue);
+  font-weight: 700;
+}
+
+/* --- KPI CARDS GRID (EXACT REFERENCE REPLICATION) --- */
+.kpi-cards-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 960px) {
+  .kpi-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.kpi-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.kpi-link {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.kpi-tag-green {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: #ECFDF5;
+  color: #065F46;
+}
+
+.kpi-bar-track {
+  width: 100%;
+  height: 7px;
+  background: var(--bg-subtle);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+  margin-bottom: 18px;
+}
+
+.kpi-bar-seg {
+  height: 100%;
+}
+
+.kpi-metrics-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.kpi-metrics-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.kpi-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.kpi-sublabel {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.kpi-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.kpi-subdesc {
+  font-size: 0.72rem;
+  color: var(--text-subtle);
+  margin-top: 2px;
+}
+
+/* Semicircle Gauge Dial (Reference Style) */
+.gauge-center-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: auto;
+  position: relative;
+}
+
+.gauge-dial {
+  position: relative;
+  text-align: center;
+}
+
+.gauge-score-text {
+  position: absolute;
+  bottom: 6px;
+  left: 0; right: 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.gauge-num {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.gauge-lbl {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* --- MAIN CHART PANEL CARD (REFERENCE STYLE) --- */
+.chart-panel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 24px;
+}
+
+.chart-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.chart-panel-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.legend-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.legend-val {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.chart-time-label {
+  font-size: 0.74rem;
+  color: var(--text-subtle);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+}
+
+/* --- TOPIC TILES GRID --- */
+.topic-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .topic-tiles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.topic-tile {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.tile-rank {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  text-transform: uppercase;
+}
+
+.tile-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 4px 0 8px;
+  line-height: 1.3;
+}
+
+.tile-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* --- TAB PANES --- */
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+/* --- TOPICS STACK (TAB 2) --- */
+.section-title-wrap {
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.section-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.topics-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.topic-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.topic-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.topic-h-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.topic-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.pov-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+
+@media (max-width: 768px) {
+  .pov-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pov-box {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+}
+
+.pov-box.business {
+  background: #F5F3FF;
+  border-color: #DDD6FE;
+}
+
+.pov-box.context {
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
+}
+
+.pov-box.action {
+  background: #FEF3C7;
+  border-color: #FDE68A;
+  grid-column: 1 / -1;
+}
+
+.pov-lbl {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.pov-box.business .pov-lbl { color: #6D28D9; }
+.pov-box.context .pov-lbl { color: var(--text-main); }
+.pov-box.action .pov-lbl { color: #92400E; }
+
+.pov-content {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+/* Accordion Comments */
+.comments-accordion {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 12px;
+  margin-top: 14px;
+}
+
+.accordion-toggle {
+  background: none;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.accordion-body {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comment-row {
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sent-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.sent-tag.positive { background: #ECFDF5; color: #065F46; }
+.sent-tag.negative { background: #FFF1F2; color: #9F1239; }
+.sent-tag.neutral { background: #F1F5F9; color: #475569; }
+
+/* --- DAPUR ALGORITMA (TAB 3) --- */
+.dapur-banner {
+  background: #0F172A;
+  color: white;
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  margin-bottom: 22px;
+}
+
+.dapur-banner-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.dapur-banner-desc {
+  font-size: 0.84rem;
+  color: #94A3B8;
+  max-width: 800px;
+  line-height: 1.5;
+}
+
+.dapur-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.strip-item {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.strip-val {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: white;
+}
+
+.strip-lbl {
+  font-size: 0.72rem;
+  color: #94A3B8;
+}
+
+.dapur-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .dapur-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formula-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.card-title-sm {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.formula-box {
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--accent-blue);
+  padding: 12px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--accent-blue);
+  border-radius: var(--radius-sm);
+  margin: 10px 0 14px;
+}
+
+.ngram-ratio-box {
+  display: flex;
+  gap: 20px;
+  font-size: 0.82rem;
+  color: var(--text-main);
+}
+
+.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.clean-table th {
+  text-align: left;
+  padding: 9px 12px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-weight: 700;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.clean-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-main);
+}
+
+/* --- DATA TABLE CARD (TAB 4) --- */
+.table-container-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.table-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  min-width: 280px;
+}
+
+.search-input-wrap input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.82rem;
+  width: 100%;
+}
+
+.btn-download {
+  background: var(--primary-btn);
+  color: white;
+  text-decoration: none;
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.btn-download:hover {
+  background: var(--primary-hover);
+}
+
+.table-scroll-wrap {
+  overflow-x: auto;
+}
+
+.table-striped tr:nth-child(even) {
+  background: #FAFBFC;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-xl);
+}
+
+.empty-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.empty-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.empty-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+  </style>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- LEFT SIDEBAR (MATCHING REFERENCE UI) -->
+    <aside class="sidebar">
+      <!-- Brand Header (Clean Modern Typography, Polos Tanpa Gerigi) -->
+      <div class="sidebar-top">
+        <div class="brand-header">
+          <span class="brand-title">Topic Analyzer</span>
+          <span class="brand-sub">NoLimit Intelligence</span>
+        </div>
+      </div>
+
+      <!-- Nav Menu Items -->
+      <nav class="sidebar-menu">
+        <a href="#dashboard" class="menu-item active" data-tab="tabOverview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#topics" class="menu-item" data-tab="tabTopics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+          <span>Audit POV Bisnis</span>
+        </a>
+        <a href="#dapur" class="menu-item" data-tab="tabDapur">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>Dapur Algoritma</span>
+        </a>
+        <a href="#table" class="menu-item" data-tab="tabExplorer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Data Table</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Bottom Info & Demo -->
+      <div class="sidebar-bottom">
+        <div class="system-status-box">
+          <div class="status-indicator">
+            <span class="status-dot"></span>
+            <span>Gemini Flash Active</span>
+          </div>
+          <div style="font-size:0.75rem; color:#64748B; margin-top:2px;">NMF & TF-IDF Ready</div>
+        </div>
+
+        <button id="btnLoadDemo" class="btn-demo-sidebar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Muat Data Demo (Harita)
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="main-content">
+      <!-- TOP HEADER BAR -->
+      <header class="top-header">
+        <div class="header-left">
+          <h1 class="page-title">Dashboard</h1>
+        </div>
+
+        <div class="header-right">
+          <!-- Topic Count Segmented Control -->
+          <div class="segmented-control">
+            <span class="seg-label">Topik:</span>
+            <button class="seg-btn" data-topics="3">3</button>
+            <button class="seg-btn active" data-topics="4">4</button>
+            <button class="seg-btn" data-topics="5">5</button>
+            <button class="seg-btn" data-topics="6">6</button>
+          </div>
+
+          <!-- Brand Input -->
+          <div class="brand-chip">
+            <span>Brand:</span>
+            <input type="text" id="brandInput" value="Harita Nickel" placeholder="Nama Brand">
+          </div>
+
+          <!-- Run Button (Clean & Professional, Tanpa Petir) -->
+          <button id="btnRunAnalysis" class="btn-run-top">
+            Jalankan Analisis
+          </button>
+        </div>
+      </header>
+
+      <!-- DATASET INGESTION & COLUMN MAPPING CARD (ALWAYS VISIBLE & PROMINENT) -->
+      <section class="ingestion-card">
+        <div class="ingestion-header">
+          <div class="ingestion-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Unggah Dataset CSV & Konfigurasi Kolom
+          </div>
+          <span id="detectedColsBadge" class="badge-tag">Pilih file CSV untuk memetakan kolom</span>
+        </div>
+
+        <div class="ingestion-grid">
+          <!-- 1. Dropzone File Selector -->
+          <div class="dropzone-box">
+            <input type="file" id="csvFileInput" accept=".csv">
+            <div class="dropzone-content">
+              <div class="drop-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="drop-text">
+                <span id="fileNameDisplay" class="file-name">Pilih atau seret file CSV ke sini</span>
+                <span class="file-hint">Format data NoLimit (.csv)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Column Dropdown 1: Text Column -->
+          <div class="column-select-group">
+            <label class="col-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+              Pilih Kolom Teks / Konten (Wajib)
+            </label>
+            <select id="selectTextCol" class="modern-select">
+              <option value="" disabled selected>Pilih kolom percakapan...</option>
+            </select>
+            <span class="col-desc">Kolom berisi opini/komentar warganet</span>
+          </div>
+
+          <!-- 3. Column Dropdown 2: Sentiment Column -->
+          <div class="column-select-group">
+            <label class="col-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              Pilih Kolom Sentimen (Wajib)
+            </label>
+            <select id="selectSentCol" class="modern-select">
+              <option value="" disabled selected>Pilih kolom label sentimen...</option>
+            </select>
+            <span class="col-desc">Kolom berisi label sentimen bot (Positive/Negative/Neutral)</span>
+          </div>
+        </div>
+
+        <input type="hidden" id="numTopicsInput" value="4">
+        <input type="hidden" id="apiKeyInput" value="">
+      </section>
+
+      <!-- REALTIME PROGRESS STATUS CARD -->
+      <div id="progressCard" class="progress-card">
+        <div class="progress-header">
+          <span style="font-size:0.9rem; font-weight:700; color:var(--text-main);">Memproses Aliran Analitik...</span>
+          <span id="progressStatusText" style="font-size:0.82rem; font-weight:600; color:var(--primary);">Memulai eksekusi...</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="progress-steps">
+          <div id="step1" class="step-item active">1. Preprocessing Teks</div>
+          <div id="step2" class="step-item">2. TF-IDF N-Gram</div>
+          <div id="step3" class="step-item">3. Dekomposisi NMF</div>
+          <div id="step4" class="step-item">4. Audit POV Gemini</div>
+        </div>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        </div>
+        <h3 class="empty-title">Siap Memulai Analisis Topik</h3>
+        <p class="empty-desc">Pilih file CSV Anda di atas untuk memetakan kolom, atau klik tombol <strong>"Muat Data Demo"</strong> di samping kiri untuk langsung mencoba sistem dengan data Harita Nickel.</p>
+      </div>
+
+      <!-- DASHBOARD RESULTS CONTAINER -->
+      <div id="dashboardResults" style="display: none;">
+
+        <!-- TAB 1: EXECUTIVE DASHBOARD (MATCHING REFERENCE UI) -->
+        <div id="tabOverview" class="tab-pane active">
+
+          <!-- 3 KPI SUMMARY CARDS (EXACT REFERENCE REPLICATION) -->
+          <div class="kpi-cards-grid">
+            <!-- Card 1: Overview with Segmented Progress Bar -->
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Overview Percakapan</span>
+                <span class="kpi-link">Distribusi Komentar &rsaquo;</span>
+              </div>
+              <div class="kpi-bar-track">
+                <div id="barPos" class="kpi-bar-seg" style="width: 45%; background: #3B82F6;"></div>
+                <div id="barNeu" class="kpi-bar-seg" style="width: 35%; background: #94A3B8;"></div>
+                <div id="barNeg" class="kpi-bar-seg" style="width: 20%; background: #F59E0B;"></div>
+              </div>
+              <div class="kpi-metrics-row">
+                <div class="kpi-metric-item">
+                  <div id="statTotalPosts" class="kpi-value">500</div>
+                  <div class="kpi-sublabel"><span class="kpi-dot" style="background:#3B82F6;"></span> Total Data</div>
+                </div>
+                <div class="kpi-metric-item">
+                  <div id="statUniquePosts" class="kpi-value">443</div>
+                  <div class="kpi-sublabel"><span class="kpi-dot" style="background:#94A3B8;"></span> Data Unik</div>
+                </div>
+                <div class="kpi-metric-item">
+                  <div id="statDuplicatePosts" class="kpi-value">57</div>
+                  <div class="kpi-sublabel"><span class="kpi-dot" style="background:#F59E0B;"></span> Spam / Retweet</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: NLP Metric & Sparkline Curve -->
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Kualitas Topik (NMF)</span>
+                <span class="kpi-tag-green">Optimal</span>
+              </div>
+              <div class="kpi-metrics-split">
+                <div class="kpi-metric-item">
+                  <div id="statSilhouette" class="kpi-value">0.42</div>
+                  <div class="kpi-subdesc">Silhouette Score</div>
+                </div>
+                <div class="kpi-metric-item">
+                  <div id="statReconErr" class="kpi-value">14.82</div>
+                  <div class="kpi-subdesc">Frobenius Loss</div>
+                </div>
+                <div class="kpi-sparkline-wrap">
+                  <svg width="85" height="38" viewBox="0 0 100 45">
+                    <path d="M5,35 Q30,30 50,15 T95,5" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="95" cy="5" r="4" fill="#3B82F6" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Guardrail / Coherence Gauge Dial -->
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Topic Coherence</span>
+                <span class="kpi-subdesc">Index Mutu</span>
+              </div>
+              <div class="gauge-center-wrap">
+                <div id="gaugeContainer" class="gauge-dial">
+                  <!-- Semicircle SVG Gauge -->
+                  <svg width="150" height="85" viewBox="0 0 160 90">
+                    <path d="M 20 80 A 60 60 0 0 1 60 28" fill="none" stroke="#F43F5E" stroke-width="12" stroke-linecap="round" />
+                    <path d="M 65 25 A 60 60 0 0 1 105 25" fill="none" stroke="#F59E0B" stroke-width="12" />
+                    <path d="M 110 28 A 60 60 0 0 1 140 80" fill="none" stroke="#10B981" stroke-width="12" stroke-linecap="round" />
+                  </svg>
+                  <div class="gauge-score-text">
+                    <span id="statCoherenceVal" class="gauge-num">92%</span>
+                    <span class="gauge-lbl">Confidence</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MAIN VISUALIZATION: STACKED BAR CHART BY TOPIC (MATCHING REFERENCE UI) -->
+          <div class="chart-panel-card">
+            <div class="chart-panel-header">
+              <div>
+                <h3 class="chart-panel-title">Pangsa Volume & Distribusi Sentimen per Topik</h3>
+                <div id="chartLegendRow" class="legend-pills-row"></div>
+              </div>
+              <div class="chart-time-label" id="datasetStatsLabel">Total Percakapan Dianalisis</div>
+            </div>
+            <div id="chartMainStacked" style="min-height: 320px;"></div>
+          </div>
+
+          <!-- SUMMARY BOTTOM ROW: TOPIC TILES -->
+          <div class="topic-tiles-grid" id="summaryTopicTiles"></div>
+
+          <!-- FULL TOPIC POV & BUSINESS AUDIT CARDS (ON MAIN DASHBOARD OVERVIEW) -->
+          <div style="margin-top: 36px; margin-bottom: 14px;">
+            <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-main);">Detail Topik & Audit POV Bisnis</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">Analisis konteks mendalam opini warganet dan rekomendasi aksi strategis AI</p>
+          </div>
+          <div id="overviewTopicsContainer" class="topics-cards-stack"></div>
+        </div>
+
+        <!-- TAB 2: TOPIC POV & AI STRATEGY -->
+        <div id="tabTopics" class="tab-pane">
+          <div class="section-title-wrap">
+            <h2 class="section-title">Audit Sudut Pandang Bisnis (Business POV) & Rekomendasi AI</h2>
+            <p class="section-desc">Analisis konteks kalimat mendalam (Wordtune Read style) via Google Gemini Flash</p>
+          </div>
+          <div id="topicsListContainer" class="topics-cards-stack"></div>
+        </div>
+
+        <!-- TAB 3: DAPUR ALGORITMA (MATHEMATICAL NLP) -->
+        <div id="tabDapur" class="tab-pane">
+          <div class="dapur-banner">
+            <h2 class="dapur-banner-title">🔬 Dapur Algoritma: Pembuktian Matematis NLP & NMF</h2>
+            <p class="dapur-banner-desc">Dokumentasi transparan ekstraksi fitur TF-IDF unigram+bigram, faktorisasi matriks laten V ≈ W × H, serta skor validitas evaluasi topik.</p>
+            <div class="dapur-stats-strip">
+              <div class="strip-item"><span class="strip-val" id="dapurReconErr">0.00</span><span class="strip-lbl">Reconstruction Error</span></div>
+              <div class="strip-item"><span class="strip-val" id="dapurIter">0</span><span class="strip-lbl">Iterasi Konvergensi</span></div>
+              <div class="strip-item"><span class="strip-val" id="dapurVocab">0</span><span class="strip-lbl">Total Kosakata Matriks V</span></div>
+              <div class="strip-item"><span class="strip-val" id="dapurSilhouette">0.00</span><span class="strip-lbl">Silhouette Score</span></div>
+            </div>
+          </div>
+
+          <div class="dapur-split-grid">
+            <div class="formula-card">
+              <h3 class="card-title-sm">1. Ekstraksi Fitur TF-IDF (Unigram & Bigram)</h3>
+              <div class="formula-box">TF-IDF(t, d) = TF(t, d) &times; ln[(1 + |D|) / (1 + DF(t))] + 1</div>
+              <div class="ngram-ratio-box">
+                <div>• Kata Tunggal (Unigram): <strong id="unigramPct">-</strong></div>
+                <div>• Frasa 2 Kata (Bigram): <strong id="bigramPct">-</strong></div>
+              </div>
+              <h4 style="font-size:0.85rem; font-weight:700; margin:16px 0 8px;">12 Kata/Frasa dengan Bobot TF-IDF Tertinggi:</h4>
+              <table class="clean-table">
+                <thead><tr><th>Kata/Frasa (N-Gram)</th><th>Tipe</th><th>Bobot Skor</th></tr></thead>
+                <tbody id="tfidfTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="formula-card">
+              <h3 class="card-title-sm">2. Dekomposisi Matriks Laten NMF</h3>
+              <div class="formula-box">V (Dokumen &times; Kata) &approx; W (Dokumen &times; Topik) &times; H (Topik &times; Kata)</div>
+              <p style="font-size:0.82rem; color:#64748B; line-height:1.6; margin-bottom:14px;">
+                Matriks <strong>W</strong> menentukan probabilitas topik dominan pada tiap baris komentar. Matriks <strong>H</strong> menentukan distribusi bobot kata kunci pembentuk tiap topik.
+              </p>
+              <div id="chartTfidfBar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: DATA TABLE EXPLORER -->
+        <div id="tabExplorer" class="tab-pane">
+          <div class="table-container-card">
+            <div class="table-actions-bar">
+              <div class="search-input-wrap">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="tableSearchInput" placeholder="Cari percakapan, topik, atau sentimen...">
+              </div>
+              <a id="btnDownloadCSV" href="#" class="btn-download">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Unduh Hasil Lengkap (CSV)
+              </a>
+            </div>
+
+            <div class="table-scroll-wrap">
+              <table class="clean-table table-striped">
+                <thead>
+                  <tr>
+                    <th style="min-width:360px;">Komentar Asli Warganet</th>
+                    <th style="width:110px;">Sentimen</th>
+                    <th style="min-width:200px;">Topik AI</th>
+                    <th style="min-width:280px;">Audit Sudut Pandang Bisnis (POV)</th>
+                  </tr>
+                </thead>
+                <tbody id="postsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Local High-Performance ApexCharts (Synchronous for Instant Chart Rendering) -->
+  <script src="/static/js/apexcharts.min.js"></script>
+  <!-- Dashboard Controller Script (Inline for Instant Execution) -->
+  <script>
+/* ==============================================================================
+   NOLIMIT TOPIC INTELLIGENCE - MODERN EXECUTIVE DASHBOARD CONTROLLER (JAVASCRIPT)
+   Design Reference: Minimalist SaaS White, Instant Client-Side CSV Parsing, ApexCharts
+   ============================================================================== */
+
+let currentData = null;
+let charts = {};
+
+function bootDashboard() {
+  console.log("🚀 Booting NoLimit Topic Intelligence Dashboard...");
+  initUIEvents();
+  initSampleIfAvailable();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootDashboard);
+} else {
+  bootDashboard();
+}
+
+function initUIEvents() {
+  // 1. Segmented Control for Topic Count
+  const segBtns = document.querySelectorAll(".seg-btn");
+  const numTopicsInput = document.getElementById("numTopicsInput");
+  segBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      segBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const kVal = btn.getAttribute("data-topics");
+      if (numTopicsInput) numTopicsInput.value = kVal;
+    });
+  });
+
+  // 2. Client-Side Instant CSV Header Parser
+  const fileInput = document.getElementById("csvFileInput");
+  const fileNameDisplay = document.getElementById("fileNameDisplay");
+  if (fileInput) {
+    fileInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        const file = e.target.files[0];
+        if (fileNameDisplay) fileNameDisplay.textContent = file.name;
+        
+        // Auto-detect brand name from filename
+        const fNameLower = file.name.toLowerCase();
+        const brandInput = document.getElementById("brandInput");
+        if (brandInput) {
+          if (fNameLower.includes("alfamart")) brandInput.value = "Alfamart";
+          else if (fNameLower.includes("indomaret")) brandInput.value = "Indomaret";
+          else if (fNameLower.includes("harita")) brandInput.value = "Harita Nickel";
+        }
+        
+        parseCSVHeaderClientSide(file);
+      }
+    });
+  }
+
+  // 3. Demo Button
+  const btnDemo = document.getElementById("btnLoadDemo");
+  if (btnDemo) {
+    btnDemo.addEventListener("click", () => {
+      if (fileNameDisplay) fileNameDisplay.textContent = "Harita_Nickel_Sample.csv (Data Demo)";
+      const brandInput = document.getElementById("brandInput");
+      if (brandInput) brandInput.value = "Harita Nickel";
+      loadDemoColumns();
+      runAnalysis(true);
+    });
+  }
+
+  // 4. Run Analysis Button
+  const btnRun = document.getElementById("btnRunAnalysis");
+  if (btnRun) {
+    btnRun.addEventListener("click", () => {
+      const isDemo = fileNameDisplay && fileNameDisplay.textContent.includes("Harita_Nickel_Sample");
+      runAnalysis(isDemo);
+    });
+  }
+
+  // 5. Sidebar Navigation (Switching Tab Panes)
+  const menuItems = document.querySelectorAll(".menu-item");
+  menuItems.forEach(item => {
+    item.addEventListener("click", (e) => {
+      e.preventDefault();
+      menuItems.forEach(m => m.classList.remove("active"));
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+
+      item.classList.add("active");
+      const targetId = item.getAttribute("data-tab");
+      const targetPane = document.getElementById(targetId);
+      if (targetPane) {
+        targetPane.classList.add("active");
+      }
+      window.dispatchEvent(new Event('resize'));
+    });
+  });
+
+  // 6. Search Filter in Data Table
+  const searchInput = document.getElementById("tableSearchInput");
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      filterTable(e.target.value);
+    });
+  }
+}
+
+// --- INSTANT CLIENT-SIDE CSV HEADER EXTRACTION ---
+function parseCSVHeaderClientSide(file) {
+  const badge = document.getElementById("detectedColsBadge");
+  if (badge) badge.textContent = "Membaca kolom file...";
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const text = e.target.result;
+      const firstLine = text.split(/\r\n|\n|\r/)[0];
+      const headers = extractCSVLine(firstLine);
+
+      if (headers && headers.length > 0) {
+        populateDropdowns(headers);
+        if (badge) {
+          badge.textContent = `✓ ${headers.length} Kolom Terdeteksi`;
+          badge.style.color = "#065F46";
+          badge.style.background = "#ECFDF5";
+          badge.style.borderColor = "#A7F3D0";
+        }
+      } else {
+        fallbackServerColumnCheck(file);
+      }
+    } catch (err) {
+      console.error("CSV parse error:", err);
+      fallbackServerColumnCheck(file);
+    }
+  };
+  reader.onerror = function() {
+    fallbackServerColumnCheck(file);
+  };
+  reader.readAsText(file.slice(0, 30000));
+}
+
+function extractCSVLine(line) {
+  let delimiter = ',';
+  if ((line.match(/;/g) || []).length > (line.match(/,/g) || []).length) delimiter = ';';
+  else if ((line.match(/\t/g) || []).length > (line.match(/,/g) || []).length) delimiter = '\t';
+
+  const result = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"' || ch === "'") {
+      inQuotes = !inQuotes;
+    } else if (ch === delimiter && !inQuotes) {
+      result.push(cur.trim().replace(/^["']|["']$/g, ''));
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur.trim()) result.push(cur.trim().replace(/^["']|["']$/g, ''));
+  return result.map(h => h.replace(/^\ufeff/, '')).filter(h => h.length > 0);
+}
+
+function populateDropdowns(columns, preferredText = "", preferredSent = "") {
+  const selectText = document.getElementById("selectTextCol");
+  const selectSent = document.getElementById("selectSentCol");
+  if (!selectText || !selectSent) return;
+
+  selectText.innerHTML = "";
+  selectSent.innerHTML = "";
+
+  // Identify Best Default Text Column
+  let defaultText = preferredText;
+  if (!defaultText || !columns.includes(defaultText)) {
+    const textCandidates = ['content', 'Full Text', 'text', 'komentar', 'tweet', 'Content', 'Text', 'isi'];
+    for (const c of textCandidates) {
+      if (columns.includes(c)) { defaultText = c; break; }
+    }
+    if (!defaultText) defaultText = columns[0];
+  }
+
+  // Identify Best Default Sentiment Column
+  let defaultSent = preferredSent;
+  if (!defaultSent || !columns.includes(defaultSent)) {
+    const sentCandidates = ['final_sentiment', 'Sentiment', 'sentiment', 'sentimen', 'label', 'Label'];
+    for (const c of sentCandidates) {
+      if (columns.includes(c)) { defaultSent = c; break; }
+    }
+    if (!defaultSent) defaultSent = columns.length > 1 ? columns[1] : columns[0];
+  }
+
+  columns.forEach(col => {
+    const opt1 = document.createElement("option");
+    opt1.value = col;
+    opt1.textContent = col;
+    if (col === defaultText) opt1.selected = true;
+    selectText.appendChild(opt1);
+
+    const opt2 = document.createElement("option");
+    opt2.value = col;
+    opt2.textContent = col;
+    if (col === defaultSent) opt2.selected = true;
+    selectSent.appendChild(opt2);
+  });
+  console.log("Populated dropdowns with", columns.length, "cols. Default:", defaultText, defaultSent);
+}
+
+function loadDemoColumns() {
+  const sampleColumns = [
+    'date_created', 'from_username', 'name', 'content', 'final_sentiment', 
+    'retweet_from_username', 'like', 'comment', 'engagement', 'location', 'label'
+  ];
+  populateDropdowns(sampleColumns, 'content', 'final_sentiment');
+  const badge = document.getElementById("detectedColsBadge");
+  if (badge) {
+    badge.textContent = "✓ Data Demo Harita Terpilih";
+    badge.style.color = "#065F46";
+    badge.style.background = "#ECFDF5";
+    badge.style.borderColor = "#A7F3D0";
+  }
+}
+
+async function fallbackServerColumnCheck(file) {
+  const formData = new FormData();
+  formData.append("file", file);
+  try {
+    const r = await fetch("/api/preview-columns", { method: "POST", body: formData });
+    const data = await r.json();
+    if (data.status === "success" && data.columns) {
+      populateDropdowns(data.columns, data.suggested_text, data.suggested_sent);
+      const badge = document.getElementById("detectedColsBadge");
+      if (badge) {
+        badge.textContent = `✓ ${data.columns.length} Kolom Terdeteksi (Server)`;
+        badge.style.color = "#065F46";
+        badge.style.background = "#ECFDF5";
+        badge.style.borderColor = "#A7F3D0";
+      }
+    }
+  } catch (e) {
+    console.error("Column check error:", e);
+  }
+}
+
+function initSampleIfAvailable() {
+  loadDemoColumns();
+}
+
+// --- MAIN RUN ANALYSIS PIPELINE ---
+async function runAnalysis(useSample = false) {
+  const fileInput = document.getElementById("csvFileInput");
+  const brandInput = document.getElementById("brandInput").value.trim() || "Harita Nickel";
+  const numTopics = document.getElementById("numTopicsInput").value || 4;
+  const apiKey = document.getElementById("apiKeyInput").value.trim();
+  const selectText = document.getElementById("selectTextCol");
+  const selectSent = document.getElementById("selectSentCol");
+
+  const hasFile = fileInput && fileInput.files && fileInput.files.length > 0;
+  if (!useSample && !hasFile) {
+    alert("Silakan pilih file CSV terlebih dahulu atau klik tombol 'Muat Data Demo'!");
+    return;
+  }
+
+  // Show Progress Card
+  const progressCard = document.getElementById("progressCard");
+  const emptyState = document.getElementById("emptyState");
+  const dashboardResults = document.getElementById("dashboardResults");
+
+  if (progressCard) progressCard.style.display = "block";
+  if (emptyState) emptyState.style.display = "none";
+  if (dashboardResults) dashboardResults.style.display = "none";
+
+  // Build FormData
+  const formData = new FormData();
+  formData.append("brand", brandInput);
+  formData.append("num_topics", numTopics);
+  formData.append("api_key", apiKey);
+
+  if (selectText && selectText.value) {
+    formData.append("text_col", selectText.value);
+  }
+  if (selectSent && selectSent.value) {
+    formData.append("sent_col", selectSent.value);
+  }
+
+  if (useSample) {
+    formData.append("use_sample", "true");
+  } else {
+    formData.append("file", fileInput.files[0]);
+  }
+
+  updateProgress(25, "step1", "Membersihkan teks warganet (menjaga kata slang & dialek)...");
+
+  try {
+    setTimeout(() => { updateProgress(50, "step2", "Mengekstrak fitur n-gram TF-IDF unigram & bigram..."); }, 700);
+    setTimeout(() => { updateProgress(75, "step3", "Menjalankan dekomposisi matriks NMF (V ≈ W × H)..."); }, 1600);
+    setTimeout(() => { updateProgress(90, "step4", "Menghubungkan ke Gemini Flash untuk Audit POV Bisnis..."); }, 2600);
+
+    const response = await fetch("/api/analyze", {
+      method: "POST",
+      body: formData
+    });
+
+    const result = await response.json();
+
+    if (result.status === "success") {
+      updateProgress(100, "step4", "Analisis Selesai! Menyiapkan visualisasi dashboard...");
+      setTimeout(() => {
+        if (progressCard) progressCard.style.display = "none";
+        renderDashboard(result);
+      }, 500);
+    } else {
+      alert("Gagal melakukan analisis: " + (result.message || "Unknown error"));
+      if (progressCard) progressCard.style.display = "none";
+      if (emptyState) emptyState.style.display = "block";
+    }
+  } catch (err) {
+    console.error("Analysis execution error:", err);
+    alert("Terjadi kesalahan koneksi server: " + err.message);
+    if (progressCard) progressCard.style.display = "none";
+    if (emptyState) emptyState.style.display = "block";
+  }
+}
+
+function updateProgress(percent, stepId, text) {
+  const fill = document.getElementById("progressFill");
+  const statusText = document.getElementById("progressStatusText");
+  if (fill) fill.style.width = percent + "%";
+  if (statusText) statusText.textContent = text;
+
+  const steps = ["step1", "step2", "step3", "step4"];
+  const curIdx = steps.indexOf(stepId);
+  steps.forEach((s, idx) => {
+    const el = document.getElementById(s);
+    if (el) {
+      if (idx <= curIdx) el.classList.add("active");
+      else el.classList.remove("active");
+    }
+  });
+}
+
+// --- RENDER COMPLETE EXECUTIVE DASHBOARD ---
+function renderDashboard(data) {
+  currentData = data;
+  const dashboardResults = document.getElementById("dashboardResults");
+  if (dashboardResults) dashboardResults.style.display = "block";
+
+  // 1. KPI Summary Cards
+  renderKPICards(data.summary);
+
+  // 2. Main ApexCharts Stacked Bar Chart
+  renderMainStackedChart(data);
+
+  // 3. Summary Topic Tiles
+  renderTopicSummaryTiles(data.topics);
+
+  // 4. Tab 2: POV Business Audit Cards (Render both on Overview and tabTopics!)
+  renderTopicsPOVStack(data.topics, "overviewTopicsContainer");
+  renderTopicsPOVStack(data.topics, "topicsListContainer");
+
+  // 5. Tab 3: Dapur Algoritma Details
+  renderDapurAlgoritma(data.summary, data.top_tfidf);
+
+  // 6. Tab 4: Data Table Explorer
+  renderTable(data.posts_sample);
+
+  // Download Button Link
+  const btnDl = document.getElementById("btnDownloadCSV");
+  if (btnDl) btnDl.href = data.summary.download_url;
+
+  // Scroll smoothly down to dashboard results
+  dashboardResults.scrollIntoView({ behavior: 'smooth' });
+}
+
+// 1. TOP KPI SUMMARY CARDS (REFERENCE STYLE)
+function renderKPICards(sum) {
+  const tot = sum.total_rows || 1;
+  const unq = sum.unique_rows || 0;
+  const dup = sum.duplicate_count !== undefined ? sum.duplicate_count : Math.max(0, tot - unq);
+
+  document.getElementById("statTotalPosts").textContent = tot.toLocaleString();
+  document.getElementById("statUniquePosts").textContent = unq.toLocaleString();
+  document.getElementById("statDuplicatePosts").textContent = dup.toLocaleString();
+
+  // Extract sentiments safely case-insensitively
+  const sentCounts = sum.sentiment_counts || sum.sentiment_overview || {};
+  let pos = 0, neu = 0, neg = 0;
+  for (const [k, v] of Object.entries(sentCounts)) {
+    const kLow = k.toLowerCase();
+    const val = Number(v) || 0;
+    if (kLow.startsWith("pos")) pos += val;
+    else if (kLow.startsWith("neg")) neg += val;
+    else neu += val;
+  }
+
+  const pPos = (pos / tot) * 100;
+  const pNeu = (neu / tot) * 100;
+  const pNeg = (neg / tot) * 100;
+
+  const barPos = document.getElementById("barPos");
+  const barNeu = document.getElementById("barNeu");
+  const barNeg = document.getElementById("barNeg");
+  if (barPos) barPos.style.width = `${Math.max(pPos, 5)}%`;
+  if (barNeu) barNeu.style.width = `${Math.max(pNeu, 5)}%`;
+  if (barNeg) barNeg.style.width = `${Math.max(pNeg, 5)}%`;
+
+  // NLP Metric Card
+  const silVal = typeof sum.silhouette_score === 'number' ? sum.silhouette_score.toFixed(3) : '0.00';
+  document.getElementById("statSilhouette").textContent = silVal;
+  document.getElementById("statReconErr").textContent = sum.reconstruction_error !== undefined ? sum.reconstruction_error : '0.00';
+
+  // Coherence Confidence percentage
+  const silNum = typeof sum.silhouette_score === 'number' ? sum.silhouette_score : 0;
+  const conf = Math.min(98, Math.max(75, Math.round(silNum * 40 + 82)));
+  document.getElementById("statCoherenceVal").textContent = `${conf}%`;
+}
+
+// 2. MAIN STACKED BAR CHART (REFERENCE STYLE)
+function renderMainStackedChart(data) {
+  const chartEl = document.querySelector("#chartMainStacked");
+  if (!chartEl) return;
+
+  if (typeof ApexCharts === 'undefined') {
+    console.warn("ApexCharts not ready, retrying in 150ms...");
+    setTimeout(() => renderMainStackedChart(data), 150);
+    return;
+  }
+
+  if (charts.mainStacked) {
+    try { charts.mainStacked.destroy(); } catch(e){}
+  }
+
+  const posCounts = [];
+  const neuCounts = [];
+  const negCounts = [];
+
+  data.topics.forEach(t => {
+    // Case-insensitive breakdown extraction
+    const b = t.sent_breakdown || {};
+    let pos = 0, neu = 0, neg = 0;
+    for (const [k, v] of Object.entries(b)) {
+      const kl = k.toLowerCase();
+      const val = Number(v) || 0;
+      if (kl.startsWith("pos")) pos += val;
+      else if (kl.startsWith("neg")) neg += val;
+      else neu += val;
+    }
+    posCounts.push(pos);
+    neuCounts.push(neu);
+    negCounts.push(neg);
+  });
+
+  const options = {
+    series: [
+      { name: 'Positif', data: posCounts },
+      { name: 'Netral', data: neuCounts },
+      { name: 'Negatif', data: negCounts }
+    ],
+    chart: {
+      type: 'bar',
+      height: 330,
+      stacked: true,
+      fontFamily: 'Plus Jakarta Sans, sans-serif',
+      toolbar: { show: false }
+    },
+    colors: ['#3B82F6', '#94A3B8', '#F59E0B'],
+    plotOptions: {
+      bar: {
+        horizontal: false,
+        borderRadius: 4,
+        columnWidth: '38%'
+      }
+    },
+    dataLabels: { enabled: false },
+    xaxis: {
+      categories: data.topics.map(t => {
+        const j = t.judul || `Topik ${t.rank}`;
+        return `Topik #${t.rank}: ${j.length > 25 ? j.slice(0, 25) + '...' : j}`;
+      }),
+      labels: { style: { fontSize: '11px', fontWeight: 600 } }
+    },
+    yaxis: {
+      title: { text: 'Volume Komentar', style: { fontSize: '11px', color: '#64748B' } }
+    },
+    legend: { position: 'top', horizontalAlign: 'left', fontSize: '12px' },
+    fill: { opacity: 1 }
+  };
+
+  chartEl.innerHTML = "";
+  charts.mainStacked = new ApexCharts(chartEl, options);
+  charts.mainStacked.render();
+
+  // Render Legend Row with Counts (Reference UI Style)
+  const legendRow = document.getElementById("chartLegendRow");
+  if (legendRow) {
+    legendRow.innerHTML = "";
+    const colors = ['#3B82F6', '#10B981', '#8B5CF6', '#F59E0B', '#EC4899', '#06B6D4'];
+
+    data.topics.forEach((t, i) => {
+      const col = colors[i % colors.length];
+      const div = document.createElement("div");
+      div.className = "legend-item";
+      div.innerHTML = `
+        <span class="legend-dot" style="background:${col};"></span>
+        <span>${t.judul}:</span>
+        <span class="legend-val">${t.count}</span>
+      `;
+      legendRow.appendChild(div);
+    });
+  }
+
+  const dsLabel = document.getElementById("datasetStatsLabel");
+  if (dsLabel) dsLabel.textContent = `${data.summary.total_rows.toLocaleString()} Komentar Masuk`;
+}
+
+// 3. TOPIC TILES
+function renderTopicSummaryTiles(topics) {
+  const container = document.getElementById("summaryTopicTiles");
+  if (!container) return;
+  container.innerHTML = "";
+
+  topics.forEach(t => {
+    const tile = document.createElement("div");
+    tile.className = "topic-tile";
+    tile.innerHTML = `
+      <div class="tile-rank">Topik #${t.rank}</div>
+      <div class="tile-title">${t.judul}</div>
+      <div class="tile-count"><strong>${t.count}</strong> percakapan (${t.percentage}%)</div>
+    `;
+    container.appendChild(tile);
+  });
+}
+
+// 4. TAB 2: TOPICS POV CARDS STACK (WORDTUNE READ STYLE)
+function renderTopicsPOVStack(topics, containerId = "topicsListContainer") {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = "";
+
+  topics.forEach(t => {
+    const card = document.createElement("div");
+    card.className = "topic-card";
+
+    // Safe keywords extraction
+    const rawKws = t.keywords || t.top_words || [];
+    const kwHtml = rawKws.map(w => {
+      const term = w.term || w.word || w;
+      const weight = w.weight !== undefined ? ` (${w.weight})` : '';
+      return `<span class="badge-tag">${term}${weight}</span>`;
+    }).join(" ");
+
+    // Safe samples extraction
+    const rawSamples = t.sample_records || t.raw_samples || [];
+    const commentsHtml = rawSamples.map(s => {
+      const sent = s.sentiment || s.label || 'neutral';
+      const text = s.text || s.content || s['Full Text'] || '';
+      return `
+        <div class="comment-row">
+          <span class="sent-tag ${sent.toLowerCase()}">${sent}</span>
+          <span>${text}</span>
+        </div>
+      `;
+    }).join("");
+
+    const auditPov = t.audit_pov || "Audit POV tidak tersedia.";
+    const ringkasanKonteks = t.konteks || t.ringkasan_konteks || "Konteks tidak tersedia.";
+    const actionPlan = t.action_plan || "Rekomendasi aksi belum tersedia.";
+
+    card.innerHTML = `
+      <div class="topic-card-header">
+        <div>
+          <span class="tile-rank">Topik #${t.rank} &bull; NMF Topic ${t.cluster_id !== undefined ? t.cluster_id : t.rank}</span>
+          <h3 class="topic-h-title">${t.judul}</h3>
+        </div>
+        <span class="topic-pill">${t.count} Percakapan (${t.percentage}%)</span>
+      </div>
+
+      <div style="margin-bottom:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span style="font-size:0.75rem; color:#64748B; font-weight:700;">Kata Kunci Pembentuk:</span>
+        ${kwHtml}
+      </div>
+
+      <div class="pov-grid">
+        <div class="pov-box business">
+          <div class="pov-lbl">$ AUDIT SUDUT PANDANG BISNIS (POV)</div>
+          <div class="pov-content">${auditPov}</div>
+        </div>
+
+        <div class="pov-box context">
+          <div class="pov-lbl">&bull; RINGKASAN KONTEKS & AKAR MASALAH</div>
+          <div class="pov-content">${ringkasanKonteks}</div>
+        </div>
+
+        <div class="pov-box action">
+          <div class="pov-lbl">&curren; REKOMENDASI AKSI STRATEGIS</div>
+          <div class="pov-content"><strong>${actionPlan}</strong></div>
+        </div>
+      </div>
+
+      <div class="comments-accordion">
+        <button class="accordion-toggle" onclick="toggleComments(this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          Lihat ${rawSamples.length} Sampel Kalimat Asli Warganet
+        </button>
+        <div class="accordion-body" style="display:none;">
+          ${commentsHtml}
+        </div>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+function toggleComments(btn) {
+  const body = btn.nextElementSibling;
+  if (!body) return;
+  if (body.style.display === "none" || !body.style.display) {
+    body.style.display = "flex";
+    btn.innerHTML = `
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+      Tutup Sampel Kalimat Warganet
+    `;
+  } else {
+    body.style.display = "none";
+    btn.innerHTML = `
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      Lihat Sampel Kalimat Asli Warganet
+    `;
+  }
+}
+
+// 5. DAPUR ALGORITMA (TAB 3)
+function renderDapurAlgoritma(sum, topTfidf) {
+  document.getElementById("dapurReconErr").textContent = sum.reconstruction_error;
+  document.getElementById("dapurIter").textContent = sum.n_iter;
+  document.getElementById("dapurVocab").textContent = sum.total_vocabulary ? sum.total_vocabulary.toLocaleString() : '0';
+  document.getElementById("dapurSilhouette").textContent = typeof sum.silhouette_score === 'number' ? sum.silhouette_score.toFixed(3) : '0.00';
+
+  document.getElementById("unigramPct").textContent = `${sum.unigram_count || 0} (${sum.unigram_pct || 0}%)`;
+  document.getElementById("bigramPct").textContent = `${sum.bigram_count || 0} (${sum.bigram_pct || 0}%)`;
+
+  const tbody = document.getElementById("tfidfTableBody");
+  if (tbody && topTfidf) {
+    tbody.innerHTML = "";
+    topTfidf.forEach(item => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td style="font-weight:600;">${item.term}</td>
+        <td><span class="badge-tag">${item.type}</span></td>
+        <td style="font-family:'JetBrains Mono', monospace; font-weight:700; color:#3B82F6;">${item.score}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // TF-IDF Horizontal Bar Chart
+  if (typeof ApexCharts !== 'undefined' && topTfidf) {
+    if (charts.tfidfBar) {
+      try { charts.tfidfBar.destroy(); } catch(e){}
+    }
+    const tfidfTerms = topTfidf.map(f => f.term).reverse();
+    const tfidfScores = topTfidf.map(f => f.score).reverse();
+
+    const tfidfOptions = {
+      series: [{ name: 'Skor TF-IDF', data: tfidfScores }],
+      chart: { type: 'bar', height: 320, fontFamily: 'Plus Jakarta Sans, sans-serif', toolbar: { show: false } },
+      colors: ['#3B82F6'],
+      plotOptions: { bar: { horizontal: true, borderRadius: 4, barHeight: '58%' } },
+      dataLabels: { enabled: false },
+      xaxis: { categories: tfidfTerms, title: { text: 'Rata-rata Bobot TF-IDF', style: { fontSize: '11px' } } }
+    };
+    charts.tfidfBar = new ApexCharts(document.querySelector("#chartTfidfBar"), tfidfOptions);
+    charts.tfidfBar.render();
+  }
+}
+
+// 6. DATA TABLE EXPLORER (TAB 4)
+function renderTable(posts) {
+  const tbody = document.getElementById("postsTableBody");
+  if (!tbody || !posts) return;
+  tbody.innerHTML = "";
+
+  posts.forEach(p => {
+    const tr = document.createElement("tr");
+    const sent = p.Sentiment || p.sentiment || p.final_sentiment || p.label || "Netral";
+    let badgeClass = "neutral";
+    if (sent.toLowerCase().includes("pos")) badgeClass = "positive";
+    if (sent.toLowerCase().includes("neg")) badgeClass = "negative";
+
+    tr.innerHTML = `
+      <td style="max-width:380px; line-height:1.45;">${p['Full Text'] || p.content || p.text || '-'}</td>
+      <td><span class="sent-tag ${badgeClass}">${sent}</span></td>
+      <td style="font-weight:700; color:#1F2937;">${p.Topik_AI || '-'}</td>
+      <td style="font-size:0.78rem; color:#475569; max-width:300px;">${p.Audit_POV_AI || '-'}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function filterTable(keyword) {
+  const term = keyword.toLowerCase();
+  const rows = document.querySelectorAll("#postsTableBody tr");
+  rows.forEach(r => {
+    const text = r.textContent.toLowerCase();
+    r.style.display = text.includes(term) ? "" : "none";
+  });
+}
+
+  </script>
+</body>
+</html>

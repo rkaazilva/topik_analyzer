@@ -1,0 +1,49 @@
+flowchart LR
+    %% ==========================================
+    %% USE CASE DIAGRAM (STANDAR AKADEMIK APPL 2)
+    %% Aktor: User & Google Gemini API
+    %% ==========================================
+
+    %% 1. Definisi Aktor
+    User["User"]
+    Gemini["Google Gemini API"]
+
+    %% 2. Batasan Sistem (System Boundary)
+    subgraph System ["Sistem Dashboard Analisis Topik Cerdas (Topic Analyzer)"]
+        direction TB
+
+        %% Use Case Utama (Primary User Goals)
+        UC1(["1. Mengunggah Dataset Percakapan (CSV)"])
+        UC2(["2. Melakukan Pemodelan Topik & Sentimen"])
+        UC3(["3. Melihat Dashboard Bisnis & Rekomendasi"])
+        UC4(["4. Melihat Dapur Algoritma & Evaluasi NLP"])
+        UC5(["5. Mengunduh Laporan Hasil Analisis (CSV)"])
+
+        %% Sub-Fungsionalitas Wajib (Included)
+        UC2_1(["2.1 Preprocessing Teks (Slang & Dialect Safe)"])
+        UC2_2(["2.2 Ekstraksi Fitur TF-IDF N-Gram"])
+        UC2_3(["2.3 Pemodelan Topik Laten NMF"])
+        UC2_4(["2.4 Audit POV Bisnis & Rekomendasi AI"])
+
+        %% Pengecualian / Error Handling (Extended)
+        UC_Err(["2.5 Penanganan Limit API & Model Fallback"])
+    end
+
+    %% Hubungan Aktor Primer ke Use Case Utama
+    User --- UC1
+    User --- UC2
+    User --- UC3
+    User --- UC4
+    User --- UC5
+
+    %% Relasi Include (Dekomposisi fungsi wajib)
+    UC2 -. "«include»" .-> UC2_1
+    UC2 -. "«include»" .-> UC2_2
+    UC2 -. "«include»" .-> UC2_3
+    UC2 -. "«include»" .-> UC2_4
+
+    %% Relasi Extend (Percabangan opsional saat error/rate limit)
+    UC_Err -. "«extend»" .-> UC2_4
+
+    %% Hubungan ke Sistem Server Eksternal
+    UC2_4 --- Gemini

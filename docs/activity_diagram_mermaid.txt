@@ -1,0 +1,81 @@
+flowchart TD
+    %% ==========================================
+    %% ACTIVITY DIAGRAM (STANDAR AKADEMIK APPL 2)
+    %% 3 Swimlanes: User, Sistem Topic Analyzer, Google Gemini API
+    %% ==========================================
+
+    subgraph Lane1 ["User (Aktor Sistem Primer)"]
+        Start([● Start])
+        A1["Unggah File CSV Dataset Percakapan"]
+        A2["Tentukan Kolom Teks, Sentimen, & Parameter (Brand, Topik, API Key)"]
+        A3["Klik Tombol 'Jalankan Analisis'"]
+        A10["Melihat Dashboard Eksekutif & Eksplorasi Topik"]
+        A11{"Unduh CSV?"}
+        A12["Klik Tombol Unduh Laporan CSV"]
+        End([◉ Selesai])
+    end
+
+    subgraph Lane2 ["Sistem Topic Analyzer (Backend & NLP Engine)"]
+        A4["Validasi Integritas File & Struktur Kolom CSV"]
+        D1{"File Valid?"}
+        A_Err["Tampilkan Pesan Peringatan Format File"]
+        A5["Preprocessing Teks (Slang-Safe & Stopwords)"]
+        A6["Ekstraksi Fitur N-Gram TF-IDF (1-2)"]
+        A7["Dekomposisi Matriks Laten NMF (V ≈ W × H)"]
+        
+        %% Fork Bar (Paralel)
+        Fork1[====== FORK PARALEL ======]
+        A8a["Hitung Metrik Ilmiah (Silhouette & Frobenius Loss)"]
+        A8b["Susun Prompt & Sampel Komentar Warganet"]
+        Join1[====== JOIN PARALEL ======]
+
+        A9["Integrasikan Hasil: Petakan Topik ke Baris Data & Ekspor CSV"]
+        A9b["Render Dashboard Analitik & Visualisasi Topik"]
+        A13["Download File Hasil Analisis (CSV)"]
+    end
+
+    subgraph Lane3 ["Google Gemini API (Aktor Server Eksternal)"]
+        A8c["Terima Request JSON & Proses Inferensi LLM"]
+        D2{"Status API?"}
+        A8d["Gunakan Model Fallback Cadangan"]
+        A8e["Kirim Respons Terstruktur (Judul, POV, Konteks, Solusi)"]
+    end
+
+    %% Alur Kerja (Workflow)
+    Start --> A1
+    A1 --> A2
+    A2 --> A3
+    A3 --> A4
+    A4 --> D1
+
+    D1 -- "Tidak Valid" --> A_Err
+    A_Err --> A1
+
+    D1 -- "Valid" --> A5
+    A5 --> A6
+    A6 --> A7
+    A7 --> Fork1
+
+    %% Cabang Paralel
+    Fork1 --> A8a
+    Fork1 --> A8b
+
+    A8a --> Join1
+
+    A8b --> A8c
+    A8c --> D2
+    D2 -- "429 / Busy" --> A8d
+    A8d --> A8c
+    D2 -- "200 OK" --> A8e
+    A8e --> Join1
+
+    %% Join ke Finalisasi
+    Join1 --> A9
+    A9 --> A9b
+    A9b --> A10
+
+    A10 --> A11
+    A11 -- "Ya" --> A12
+    A12 --> A13
+    A13 --> End
+    A11 -- "Tidak" --> End
